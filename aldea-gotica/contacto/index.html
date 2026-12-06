@@ -52,10 +52,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:0} h1{font-weig
 .pie{background:var(--banda);color:#dfe7e3}
 
 .menu a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.menu-movil{display:flex;gap:6px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none} .menu-movil::-webkit-scrollbar{display:none}
-.menu-movil a{flex:none;color:#fff;text-decoration:none;font:600 14px var(--sans);padding:8px 14px;border-radius:100px;border:1px solid rgba(255,255,255,.28)}
+.menu-movil{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px} .menu-movil::-webkit-scrollbar{display:none}
+.menu-movil a{flex:none;color:#fff;text-decoration:none;font:600 13px var(--sans);padding:7px 10px;border-radius:100px;border:1px solid rgba(255,255,255,.28)}
 .menu-movil a[aria-current="page"]{background:#fff;color:var(--banda)} @media (min-width:960px){.menu-movil{display:none}}
-.cabecera{padding:48px 0 8px} .cabecera .sub{margin-top:14px}
+.cabecera{padding-top:48px;padding-bottom:8px} .cabecera .sub{margin-top:14px}
 .unidad{display:grid;gap:24px;padding:48px 0;border-top:1px solid rgba(0,0,0,.1)} .unidad:first-of-type{border-top:0}
 @media (min-width:900px){.unidad{grid-template-columns:5fr 7fr;gap:48px;align-items:start}}
 .unidad .principal{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
@@ -72,6 +72,20 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:0} h1{font-weig
 .cta{display:grid;gap:18px;justify-items:start;padding-top:56px;padding-bottom:56px}
 .foto-act{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
 .duo{display:grid;gap:12px;margin-top:32px} @media (min-width:800px){.duo{grid-template-columns:repeat(3,1fr)}}
+
+.ampliable{cursor:zoom-in}
+.visor{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(10,14,12,.94);color:#fff}
+.visor::backdrop{background:rgba(10,14,12,.94)}
+.visor[open]{display:grid;grid-template-rows:auto 1fr auto}
+.visor-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font:500 15px var(--sans)}
+.visor-fig{margin:0;display:grid;place-items:center;min-height:0;padding:0 8px;touch-action:pan-y}
+.visor-fig img{max-width:100%;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);object-fit:contain;border-radius:8px}
+.visor-pie{padding:10px 16px 18px;text-align:center;font:400 15px/1.4 var(--sans);color:#dfe7e3;min-height:44px}
+.visor button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:100px;width:48px;height:48px;font:600 22px/1 var(--sans);cursor:pointer;display:grid;place-items:center}
+.visor button:hover{background:rgba(255,255,255,.24)}
+.visor-nav{position:absolute;top:50%;transform:translateY(-50%)} .visor-ant{left:12px} .visor-sig{right:12px}
+@media (max-width:640px){.visor-nav{top:auto;bottom:64px;transform:none}}
+
 .error{padding-top:96px;padding-bottom:96px;display:grid;gap:18px;justify-items:start}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta la noche?", "acceptedAnswer": {"@type": "Answer", "text": "Cabaña 1: $3,000. Cabaña 2 (hasta 8 personas): $4,000. Glamping para 2 personas: $1,200, y para 3 personas: $1,700."}}, {"@type": "Question", "name": "¿Cuántas personas caben?", "acceptedAnswer": {"@type": "Answer", "text": "La Cabaña 2 es para hasta 8 personas, con 3 habitaciones. La Cabaña 1 tiene 2 habitaciones con 2 camas matrimoniales cada una. El glamping es para 2 o 3 personas."}}, {"@type": "Question", "name": "¿Puedo llevar a mi mascota?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, las mascotas son bienvenidas con $500 adicionales por mascota."}}, {"@type": "Question", "name": "¿Qué incluyen las cabañas?", "acceptedAnswer": {"@type": "Answer", "text": "La Cabaña 1 tiene 2 habitaciones con baño propio, sala, cocina, comedor, chimenea, televisión y Wi-Fi. La Cabaña 2 tiene 3 habitaciones, sala, cocina con comedor y baño."}}, {"@type": "Question", "name": "¿Qué hay para hacer?", "acceptedAnswer": {"@type": "Answer", "text": "Asadores, fogateros, cancha de fútbol y voleibol, sala de juegos y senderismo en la cañada. También puede preguntar por cuatrimotos, bicicletas, comida y masajes."}}, {"@type": "Question", "name": "¿Cómo reservo?", "acceptedAnswer": {"@type": "Answer", "text": "Escríbanos por WhatsApp al 442 605 2640 con la fecha y el número de personas, y le confirmamos disponibilidad."}}]}</script></head><body>
 <p class="vista-previa">Vista previa de su página</p>
@@ -84,4 +98,20 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:0} h1{font-weig
 <p><b style="color:#fff">Cabañas Amealco Aldea Gótica</b> · San Miguel Deheti, Amealco de Bonfil, Qro.</p>
 <p>Tel. y WhatsApp: <a href="tel:+524426052640">442 605 2640</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJOcliUQAb04URqXxDGIazfFE">Ver en Google Maps</a></p></div></footer>
 <a class="flotante" href="https://wa.me/524426052640?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20preguntar%20por%20disponibilidad%20en%20Caba%C3%B1as%20Aldea%20G%C3%B3tica.%20Somos%20__%20personas%2C%20para%20el%20d%C3%ADa%20__." aria-label="Escribir por WhatsApp"><svg class="logo-wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2a9.8 9.8 0 0 0-8.45 14.75L2.2 21.8l4.97-1.3A9.8 9.8 0 1 0 12 2.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path transform="translate(6.4 6.3) scale(.47)" fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+<dialog class="visor" aria-label="Foto ampliada"><div class="visor-top"><span class="visor-cont" aria-live="polite"></span><button type="button" class="visor-cerrar" aria-label="Cerrar">✕</button></div>
+<figure class="visor-fig"><img alt=""></figure><p class="visor-pie"></p>
+<button type="button" class="visor-nav visor-ant" aria-label="Foto anterior">‹</button><button type="button" class="visor-nav visor-sig" aria-label="Foto siguiente">›</button></dialog>
+<script>
+(()=>{const d=document.querySelector('.visor');if(!d||!d.showModal)return;
+const imgs=[...document.querySelectorAll('main img')].filter(i=>!i.closest('.portada'));
+const vi=d.querySelector('.visor-fig img'),pie=d.querySelector('.visor-pie'),cont=d.querySelector('.visor-cont');let k=0;
+function ver(n){k=(n+imgs.length)%imgs.length;const i=imgs[k];vi.src=i.currentSrc||i.src;vi.alt=i.alt;pie.textContent=i.alt;cont.textContent=(k+1)+' de '+imgs.length;}
+imgs.forEach((i,n)=>{i.classList.add('ampliable');i.tabIndex=0;i.setAttribute('role','button');i.setAttribute('aria-label','Ampliar foto: '+i.alt);
+ const abrir=()=>{ver(n);d.showModal();};i.addEventListener('click',abrir);i.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir();}});});
+d.querySelector('.visor-cerrar').onclick=()=>d.close();d.querySelector('.visor-ant').onclick=()=>ver(k-1);d.querySelector('.visor-sig').onclick=()=>ver(k+1);
+d.addEventListener('click',e=>{if(e.target===d||e.target.classList.contains('visor-fig'))d.close();});
+d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')ver(k-1);if(e.key==='ArrowRight')ver(k+1);});
+let x0=null;d.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+d.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)ver(k+(dx<0?1:-1));x0=null;});})();
+</script>
 </body></html>

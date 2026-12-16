@@ -72,6 +72,7 @@ p{margin:0}.contenedor{width:min(1200px,100% - 40px);margin-inline:auto}
 /* tarifas */
 .tarifas{display:grid;gap:18px}@media (min-width:900px){.tarifas{grid-template-columns:repeat(3,1fr)}}
 .tarifa{background:var(--sup);border:1px solid var(--linea);border-radius:var(--r);padding:28px;display:grid;gap:16px;box-shadow:var(--sombra);position:relative}
+.paquete{margin-top:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:22px;display:grid;gap:10px;color:#f3e6d6}.extras.extras--osc span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
 .tarifa--dest{border:2px solid var(--ladrillo)}.tarifa .marca-dest{position:absolute;top:-13px;left:24px;background:var(--ladrillo);color:#fff;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:100px}
 .cap{display:flex;align-items:baseline;gap:10px}.cap b{font:400 64px/1 var(--serif);color:var(--ladrillo-o)}.cap span{font-weight:600;line-height:1.2}
 .monto{font:400 36px/1 var(--serif)}.monto small{font:500 15px var(--sans);color:var(--suave);margin-left:6px}
@@ -186,13 +187,13 @@ const f=document.querySelector('[data-reserva]');if(f){
 const T=[[4,1700],[6,1900],[8,2400]],X=700,fmt=n=>'$'+n.toLocaleString('es-MX'),out=f.querySelector('.estimado');
 const d=f.elements.llegada,h=new Date();h.setMinutes(h.getMinutes()-h.getTimezoneOffset());d.min=h.toISOString().slice(0,10);
 function calc(){const n=+f.elements.noches.value,p=f.elements.personas.value;
- if(p==='9'){out.innerHTML='Para más de 8 personas le armamos la opción con varios bungalows por WhatsApp.';return}
+ if(p==='L'){out.innerHTML='Todo el lugar (6 bungalows) · <b>'+fmt(10200+4200*(n-1))+'</b> por '+n+(n>1?' noches':' noche')+' <span style="display:block;font-size:13px;color:#5E4E44">Estimado con las tarifas publicadas. Le confirmamos por WhatsApp.</span>';return}
  const t=T.find(x=>+p<=x[0]),tot=t[1]+X*(n-1);
- out.innerHTML='Bungalow para '+t[0]+' personas · <b>'+fmt(tot)+'</b> por '+n+(n>1?' noches':' noche')+' <span style="display:block;font-size:13px;color:#5E4E44">Estimado con las tarifas publicadas. Le confirmamos por WhatsApp.</span>';}
+ out.innerHTML='Un bungalow para '+p+(+p>1?' personas':' persona')+' · <b>'+fmt(tot)+'</b> por '+n+(n>1?' noches':' noche')+' <span style="display:block;font-size:13px;color:#5E4E44">Estimado con las tarifas publicadas. Le confirmamos por WhatsApp.</span>';}
 f.addEventListener('input',calc);calc();
 f.addEventListener('submit',e=>{e.preventDefault();const n=+f.elements.noches.value,p=f.elements.personas.value;let fe='';
  if(d.value){const [y,m,dd]=d.value.split('-');fe=new Date(+y,m-1,+dd).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});}
- const msg='Hola, vi su página y quiero reservar.\nLlegada: '+(fe||'por definir')+'\nNoches: '+n+'\nPersonas: '+(p==='9'?'más de 8':p)+'\n¿Tienen disponibilidad?';
+ const msg='Hola, vi su página y quiero reservar.\nLlegada: '+(fe||'por definir')+'\nNoches: '+n+(p==='L'?'\nQuiero rentar todo el lugar (6 bungalows)':'\nPersonas: '+p)+'\n¿Tienen disponibilidad?';
  window.open('https://wa.me/524142315836?text='+encodeURIComponent(msg),'_blank','noopener');});}
 const fb=document.querySelectorAll('.filtros button');fb.forEach(b=>b.addEventListener('click',()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));
  document.querySelectorAll('.galeria img').forEach(i=>i.hidden=!(b.dataset.f==='todo'||i.dataset.cat===b.dataset.f));}));

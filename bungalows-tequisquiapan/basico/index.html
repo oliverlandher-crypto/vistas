@@ -72,6 +72,7 @@ p{margin:0}.contenedor{width:min(1200px,100% - 40px);margin-inline:auto}
 /* tarifas */
 .tarifas{display:grid;gap:18px}@media (min-width:900px){.tarifas{grid-template-columns:repeat(3,1fr)}}
 .tarifa{background:var(--sup);border:1px solid var(--linea);border-radius:var(--r);padding:28px;display:grid;gap:16px;box-shadow:var(--sombra);position:relative}
+.paquete{margin-top:24px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:var(--r);padding:22px;display:grid;gap:10px;color:#f3e6d6}.extras.extras--osc span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
 .tarifa--dest{border:2px solid var(--ladrillo)}.tarifa .marca-dest{position:absolute;top:-13px;left:24px;background:var(--ladrillo);color:#fff;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:100px}
 .cap{display:flex;align-items:baseline;gap:10px}.cap b{font:400 64px/1 var(--serif);color:var(--ladrillo-o)}.cap span{font-weight:600;line-height:1.2}
 .monto{font:400 36px/1 var(--serif)}.monto small{font:500 15px var(--sans);color:var(--suave);margin-left:6px}
@@ -168,7 +169,7 @@ p{margin:0}.contenedor{width:min(1200px,100% - 40px);margin-inline:auto}
 <h1>Bungalows de sillar con alberca y jardín</h1>
 <p class="sub">6 bungalows para 4, 6 u 8 personas, con cocineta y baño propio. Alberca con agua tibia de pozo, asadores y fogatero.</p>
 <div class="acciones" style="margin-top:26px"><a class="boton boton--wa " href="https://wa.me/524142315836?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20preguntar%20por%20disponibilidad%20en%20los%20bungalows." target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3 29l6.5-2c1.9 1 4.1 1.6 6.5 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.3c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.9 1.2 1.2-3.8-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.3 16 26.3zm5.9-7.8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.1 1.1-1.1 2.7 1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.5 4.9 2 .9 2.8.9 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>Preguntar disponibilidad</a><a class="boton boton--claro" href="tel:+524142315836">Llamar al 414 231 5836</a></div></div></div></section>
-<section class="confianza" aria-label="Datos principales"><div class="contenedor"><ul><li><b>4.4 ★</b><span>86 reseñas en Google</span></li><li><b>5 minutos</b><span>del centro de Tequisquiapan</span></li><li><b>6 bungalows</b><span>para 4, 6 u 8 personas, hasta 32 en total</span></li><li><b>Alberca y jardín</b><span>asadores, fogatero y salón comedor</span></li></ul></div></section>
+<section class="confianza" aria-label="Datos principales"><div class="contenedor"><ul><li><b>4.4 ★</b><span>86 reseñas en Google</span></li><li><b>5 minutos</b><span>del centro de Tequisquiapan</span></li><li><b>6 bungalows</b><span>hasta 8 personas cada uno, 32 en total</span></li><li><b>Alberca y jardín</b><span>asadores, fogatero y salón comedor</span></li></ul></div></section>
 <section class="seccion" id="bungalows" style="scroll-margin-top:80px"><div class="contenedor duo">
 <div><img src="../images/bungalow-camas-m.webp" srcset="../images/bungalow-camas-m.webp 900w, ../images/bungalow-camas.webp 1600w" sizes="(min-width:900px) 50vw, 100vw" data-full="../images/bungalow-camas.webp" width="900" height="600" loading="lazy" decoding="async" alt="Bungalow con cuatro camas, muros de piedra y techo de bóveda de ladrillo"></div>
 <div><p class="rotulo">Los bungalows</p><h2>Rústicos por fuera, cómodos por dentro</h2>
@@ -201,13 +202,13 @@ const f=document.querySelector('[data-reserva]');if(f){
 const T=[[4,1700],[6,1900],[8,2400]],X=700,fmt=n=>'$'+n.toLocaleString('es-MX'),out=f.querySelector('.estimado');
 const d=f.elements.llegada,h=new Date();h.setMinutes(h.getMinutes()-h.getTimezoneOffset());d.min=h.toISOString().slice(0,10);
 function calc(){const n=+f.elements.noches.value,p=f.elements.personas.value;
- if(p==='9'){out.innerHTML='Para más de 8 personas le armamos la opción con varios bungalows por WhatsApp.';return}
+ if(p==='L'){out.innerHTML='Todo el lugar (6 bungalows) · <b>'+fmt(10200+4200*(n-1))+'</b> por '+n+(n>1?' noches':' noche')+' <span style="display:block;font-size:13px;color:#5E4E44">Estimado con las tarifas publicadas. Le confirmamos por WhatsApp.</span>';return}
  const t=T.find(x=>+p<=x[0]),tot=t[1]+X*(n-1);
- out.innerHTML='Bungalow para '+t[0]+' personas · <b>'+fmt(tot)+'</b> por '+n+(n>1?' noches':' noche')+' <span style="display:block;font-size:13px;color:#5E4E44">Estimado con las tarifas publicadas. Le confirmamos por WhatsApp.</span>';}
+ out.innerHTML='Un bungalow para '+p+(+p>1?' personas':' persona')+' · <b>'+fmt(tot)+'</b> por '+n+(n>1?' noches':' noche')+' <span style="display:block;font-size:13px;color:#5E4E44">Estimado con las tarifas publicadas. Le confirmamos por WhatsApp.</span>';}
 f.addEventListener('input',calc);calc();
 f.addEventListener('submit',e=>{e.preventDefault();const n=+f.elements.noches.value,p=f.elements.personas.value;let fe='';
  if(d.value){const [y,m,dd]=d.value.split('-');fe=new Date(+y,m-1,+dd).toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});}
- const msg='Hola, vi su página y quiero reservar.\nLlegada: '+(fe||'por definir')+'\nNoches: '+n+'\nPersonas: '+(p==='9'?'más de 8':p)+'\n¿Tienen disponibilidad?';
+ const msg='Hola, vi su página y quiero reservar.\nLlegada: '+(fe||'por definir')+'\nNoches: '+n+(p==='L'?'\nQuiero rentar todo el lugar (6 bungalows)':'\nPersonas: '+p)+'\n¿Tienen disponibilidad?';
  window.open('https://wa.me/524142315836?text='+encodeURIComponent(msg),'_blank','noopener');});}
 const fb=document.querySelectorAll('.filtros button');fb.forEach(b=>b.addEventListener('click',()=>{fb.forEach(x=>x.setAttribute('aria-pressed',x===b));
  document.querySelectorAll('.galeria img').forEach(i=>i.hidden=!(b.dataset.f==='todo'||i.dataset.cat===b.dataset.f));}));

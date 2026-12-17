@@ -89,11 +89,13 @@
   if (typeof d.showModal !== 'function') return;
   var f = d.querySelector('form'), E = f.elements, err = d.querySelector('.cf-error'), tit = d.querySelector('#cf-titulo');
   var hoy = new Date(); hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset()); E.dia.min = hoy.toISOString().slice(0, 10);
-  var modo = 'cita';
+  var modo = 'cita', promo = '';
   function abrir(a) {
     var txt = (a.textContent || '').toLowerCase(), raw = decodeURIComponent((a.getAttribute('href').split('text=')[1] || ''));
     f.reset(); err.hidden = true; modo = 'cita'; tit.textContent = 'Agendar por WhatsApp';
     Object.keys(PISTA).forEach(function (k) { if (txt.indexOf('agendar') > -1 && txt.indexOf(k) > -1) E.servicio.value = PISTA[k]; });
+    if (a.dataset.servicio) E.servicio.value = a.dataset.servicio;
+    promo = a.dataset.promo || '';
     if (/especialista/i.test(raw)) { modo = 'especialista'; tit.textContent = 'Preguntar por un especialista'; E.servicio.value = 'Consulta de especialidad'; }
     d.showModal();
     (modo === 'especialista' ? E.especialidad : E.nombre).focus();
@@ -116,6 +118,7 @@
       'Servicio: ' + E.servicio.value + (E.especialidad.value.trim() ? ' (' + E.especialidad.value.trim() + ')' : ''),
       'Sucursal: ' + f.querySelector('input[name=sucursal]:checked').value,
       'Día: ' + (dia || 'el que tengan disponible') + ', ' + E.horario.value.toLowerCase()];
+    if (promo) l.splice(1, 0, 'Promoción: ' + promo);
     if (E.comentario.value.trim()) l.push('Comentario: ' + E.comentario.value.trim());
     window.open('https://wa.me/' + TEL + '?text=' + encodeURIComponent(l.join('\n')), '_blank', 'noopener');
     d.close();

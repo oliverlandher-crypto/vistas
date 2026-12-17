@@ -429,3 +429,19 @@ p { text-wrap: pretty; }
 .cf-enviar { width: 100%; min-height: 52px; font-size: 1.05rem; }
 
 @media (max-width: 420px) { .cf-fila { grid-template-columns: 1fr; } }
+
+/* 17-dic: promociones */
+.cinta-promo { display: block; padding: .55rem 1rem; background: var(--texto); color: #fff; text-align: center; font-weight: 600; font-size: .95rem; text-decoration: none; }
+.cinta-promo span { text-decoration: underline; white-space: nowrap; }
+.promos { background: linear-gradient(180deg, var(--fondo-alt), #fff); }
+.promos__vigencia { margin: 0 0 .4rem; font-weight: 700; color: var(--acento); }
+.promos h2 { margin-top: 0; }
+.promos__grid { display: grid; gap: 1rem; margin-top: 1.25rem; }
+@media (min-width: 768px) { .promos__grid { grid-template-columns: repeat(3, 1fr); } }
+.promo { position: relative; display: grid; gap: .5rem; align-content: start; padding: 1.5rem; background: #fff; border: 2px solid var(--acento); border-radius: var(--radio-tarjeta); box-shadow: 0 10px 30px rgba(20,20,60,.08); }
+.promo__etiqueta { margin: 0; font-size: .85rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-suave); }
+.promo h3 { margin: 0; font-size: 1.2rem; }
+.promo__precio { margin: .25rem 0; font-size: 2.6rem; line-height: 1; font-weight: 800; color: var(--acento); }
+.promo__precio small { font-size: 1rem; font-weight: 600; }
+.promo__desc { margin: 0 0 .5rem; color: var(--texto-suave); }
+.promo__boton { margin-top: auto; width: 100%; }

@@ -1,2 +1,3 @@
 User-agent: *
-Disallow: /
+Allow: /
+Sitemap: https://oliverlandher-crypto.github.io/vistas/clinica-san-joaquin/sitemap.xml

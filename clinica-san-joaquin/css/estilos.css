@@ -390,3 +390,14 @@ p { text-wrap: pretty; }
 .catalogo__sucursal { display: inline-block; margin-left: .6rem; padding: .1rem .6rem; border-radius: 999px; background: var(--tinte, #EEEDFF); color: var(--acento); font-size: .875rem; font-weight: 700; white-space: nowrap; vertical-align: middle; }
 .catalogo__sucursal--tequis { background: #FFF1D6; color: #6B4300; }
 .catalogo__nota { margin: 1.5rem 0 0; color: var(--texto-suave); }
+
+/* 16-dic: barra fija de contacto en celular y fotos de sucursal */
+.sucursal__foto { width: calc(100% + 3rem); max-width: none; margin: -1.5rem -1.5rem 1rem; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radio-tarjeta) var(--radio-tarjeta) 0 0; }
+.sucursal { overflow: hidden; }
+.barra-movil { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: grid; grid-template-columns: 1fr 1.6fr; gap: .5rem; padding: .6rem .75rem calc(.6rem + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--borde); box-shadow: 0 -4px 18px rgba(0,0,0,.08); }
+.barra-movil a { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 52px; border-radius: var(--radio-boton); font-weight: 700; text-decoration: none; font-size: 1.0625rem; }
+.barra-movil svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.barra-movil__tel { color: var(--texto); border: 2px solid var(--borde); background: #fff; }
+.barra-movil__wa { background: var(--whatsapp); color: #fff; }
+@media (max-width: 767px) { .wa-flotante { display: none !important; } body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } }
+@media (min-width: 768px) { .barra-movil { display: none; } }

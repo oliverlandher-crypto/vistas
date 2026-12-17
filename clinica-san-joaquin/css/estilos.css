@@ -401,3 +401,31 @@ p { text-wrap: pretty; }
 .barra-movil__wa { background: var(--whatsapp); color: #fff; }
 @media (max-width: 767px) { .wa-flotante { display: none !important; } body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); } }
 @media (min-width: 768px) { .barra-movil { display: none; } }
+
+/* 16-dic: formulario breve antes de WhatsApp */
+.cita-form { width: min(520px, calc(100% - 1.5rem)); max-height: calc(100dvh - 1.5rem); padding: 0; border: 0; border-radius: var(--radio-tarjeta); box-shadow: 0 24px 60px rgba(0,0,0,.3); color: var(--texto); }
+.cita-form::backdrop { background: rgba(15,15,30,.55); }
+.cita-form form { display: grid; gap: .85rem; padding: 1.25rem 1.25rem 1.5rem; }
+.cf-cabeza { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.cf-cabeza h2 { margin: 0; font-size: 1.35rem; }
+.cf-cerrar { width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--fondo-alt); font-size: 1.1rem; cursor: pointer; color: var(--texto); }
+.cf-intro, .cf-nota { margin: 0; color: var(--texto-suave); font-size: .95rem; }
+.cf-nota { text-align: center; }
+.cf-urgencia { margin: 0; padding: .6rem .8rem; border-radius: var(--radio-boton); background: #FFF4E5; color: #6B3A00; font-size: .95rem; }
+.cf-urgencia a { color: #6B3A00; font-weight: 700; }
+.cita-form label { display: grid; gap: .3rem; font-weight: 600; font-size: .95rem; }
+.cita-form label b { font-weight: 600; }
+.cita-form label b span { font-weight: 400; color: var(--texto-suave); }
+.cita-form input:not([type=radio]), .cita-form select, .cita-form textarea { font: inherit; font-size: 1rem; min-height: 46px; padding: .55rem .7rem; border: 1.5px solid var(--borde); border-radius: var(--radio-boton); background: #fff; color: var(--texto); width: 100%; }
+.cita-form textarea { min-height: 64px; resize: vertical; }
+.cita-form input:focus, .cita-form select:focus, .cita-form textarea:focus { outline: 3px solid var(--acento); outline-offset: 1px; }
+.cita-form fieldset { border: 0; margin: 0; padding: 0; }
+.cita-form legend { font-weight: 600; font-size: .95rem; margin-bottom: .3rem; }
+.cf-opciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.cf-opciones label { display: inline-flex; align-items: center; gap: .4rem; font-weight: 500; padding: .5rem .8rem; border: 1.5px solid var(--borde); border-radius: 999px; min-height: 44px; cursor: pointer; }
+.cf-opciones label:has(input:checked) { border-color: var(--acento); background: var(--fondo-alt); }
+.cf-fila { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.cf-error { margin: 0; color: #B00020; font-weight: 600; }
+.cf-enviar { width: 100%; min-height: 52px; font-size: 1.05rem; }
+
+@media (max-width: 420px) { .cf-fila { grid-template-columns: 1fr; } }

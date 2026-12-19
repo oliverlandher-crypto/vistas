@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrina Web | Páginas web para negocios locales</title>
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="images/favicon-64.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<meta name="description" content="Páginas web para restaurantes, hospedajes, consultorios, estéticas, talleres y tiendas: tus fotos, tus precios, el mapa y un botón de WhatsApp. Desde $1,500, listas en 3 a 10 días.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vitrina Web | Páginas web para negocios locales">
+<meta property="og:description" content="Páginas web para todo tipo de negocio local: fotos, precios, mapa y WhatsApp. Desde $1,500.">
+<meta property="og:image" content="images/compartir.jpg">
+<meta name="theme-color" content="#E8EBE6">
+<!--
+  Diseño 8-oct-2026 basado en biblioteca-diseno/design-md/wise (leído completo).
+  Por qué Wise: es una marca que vende precios claros y sin letras chiquitas, que es lo que promete esta página.
+  Lo que se tomó: lienzo salvia (#E8EBE6) para las bandas con tarjetas blancas encima (el contraste de superficie
+  hace de sombra); un solo color de acción, verde lima (#9FE870) con texto casi negro, en todos los botones de
+  WhatsApp; titulares en peso 900 con interlínea cerrada y todo lo demás en 600/400; botones y tarjetas de 24 px;
+  la tarjeta de la portada imita su «convertidor de moneda» pero muestra cuánto cuesta y cuándo queda lista;
+  la tarjeta oscura con texto lima para el paquete destacado; pie casi negro.
+  Adaptaciones: Wise Sans e Inter no se cargan; se usa la sans del sistema en peso 900 (G11).
+  Contrastes medidos: tinta/salvia 15.98, texto/salvia 7.79, tinta sobre lima 13.05, lima sobre tinta 13.05,
+  gris/tinta 10.09, verde oscuro/verde pálido 8.76.
+-->
+<style>
+  :root{
+    --salvia:#E8EBE6; --blanco:#FFFFFF; --tinta:#0E0F0C; --texto:#454745; --gris-pie:#B9BDB6;
+    --lima:#9FE870; --lima-activo:#CDFFAD; --verde-palido:#E2F6D5; --verde-oscuro:#054D28;
+    --sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    --ancho:1200px; --radio:24px; --radio-m:16px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--blanco);color:var(--tinta);font:1rem/1.5 var(--sans)}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--tinta)}
+  h1,h2,h3{margin:0 0 .6rem;color:var(--tinta)}
+  h1{font-size:3rem;font-weight:900;line-height:.92;letter-spacing:-.01em}
+  h2{font-size:2.25rem;font-weight:900;line-height:.95}
+  h3{font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:-.02em}
+  p{margin:0 0 1em}
+  .envoltura{max-width:var(--ancho);margin:0 auto;padding:0 16px}
+  .saltar{position:absolute;left:-999px;top:0;background:var(--tinta);color:#fff;padding:.6rem 1rem;z-index:10}
+  .saltar:focus{left:8px;top:8px}
+  .solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  :focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+  section[id]{scroll-margin-top:76px}
+  .banda{padding:3rem 0}
+  .banda--salvia{background:var(--salvia)}
+  .intro{font-size:1.25rem;line-height:1.5;color:var(--texto);max-width:56ch;margin-bottom:2rem}
+
+  /* Botones: rectángulo de 24 px, 48 px de alto (G10). Lima = la acción; nunca sobre fondo verde */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:48px;padding:.75rem 1.5rem;
+    border-radius:var(--radio);font:600 1rem/1.5 var(--sans);text-decoration:none;border:1px solid transparent}
+  .btn svg{width:1.25rem;height:1.25rem;flex:none;fill:currentColor}
+  .btn-lima{background:var(--lima);color:var(--tinta)}
+  .btn-lima:hover{background:var(--lima-activo)}
+  .btn-blanco{background:var(--blanco);color:var(--tinta);border-color:var(--tinta)}
+  .btn-blanco:hover{background:var(--salvia)}
+  .btn-salvia{background:var(--salvia);color:var(--tinta)}
+  .btn-salvia:hover{background:#DADFD7}
+  @media (prefers-reduced-motion:no-preference){.btn{transition:background-color .15s,transform .15s}.btn:active{transform:scale(.97)}}
+  .acciones{display:flex;flex-wrap:wrap;gap:.75rem}
+  .acciones .btn{flex:1 1 100%}
+
+  /* Barra superior blanca */
+  .cabecera{position:sticky;top:0;z-index:5;background:var(--blanco)}
+  .cabecera .envoltura{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px}
+  .marca{display:flex;align-items:center;gap:.65rem;color:var(--tinta);text-decoration:none;font-weight:600;line-height:1.2;min-height:48px}
+  .marca .ini{width:76px;height:auto;flex:none;display:block}
+  .marca small{display:block;font-weight:400;font-size:.8125rem;color:var(--texto)}
+  .nav{display:none;gap:.25rem}
+  .nav a{color:var(--tinta);text-decoration:none;font-weight:600;font-size:.875rem;padding:.8rem .75rem;border-radius:var(--radio)}
+  .nav a:hover{background:var(--salvia)}
+  .cabecera .btn{padding:.6rem 1.1rem}
+  @media (min-width:960px){.nav{display:flex}}
+
+  /* Portada: banda salvia, titular 900 a la izquierda y la tarjeta de precio a la derecha */
+  .portada{background:var(--salvia);padding:2.5rem 0 3rem}
+  .portada .envoltura{display:grid;gap:2rem;align-items:center}
+  .portada .lead{font-size:1.25rem;line-height:1.5;color:var(--texto);max-width:44ch;margin:1.25rem 0 1.75rem}
+  .confianza{list-style:none;margin:1.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+  .confianza li{background:var(--verde-palido);color:var(--verde-oscuro);font-weight:600;font-size:.875rem;padding:.35rem .9rem;border-radius:999px}
+  .cotizador{background:var(--blanco);border:1px solid var(--tinta);border-radius:var(--radio);padding:1.5rem}
+  .cotizador h2{font-size:1.5rem;font-weight:600;line-height:1.25;letter-spacing:-.02em;margin-bottom:1rem}
+  .opcion{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;align-items:baseline;padding:1rem;border:1px solid var(--tinta);border-radius:var(--radio-m);margin-bottom:.75rem}
+  .opcion strong{font-size:1.0625rem}
+  .opcion .monto{font-size:1.75rem;font-weight:900;line-height:1}
+  .opcion .cuando{grid-column:1/-1;color:var(--texto);font-size:.875rem}
+  .opcion--pro{background:var(--verde-palido);border-color:var(--verde-palido)}
+  .cotizador .pie-cot{font-size:.875rem;color:var(--texto);margin:1rem 0}
+  .cotizador .btn{width:100%}
+
+  /* Giros: tarjetas salvia */
+  .giros{display:grid;gap:12px}
+  .giro{background:var(--salvia);border-radius:var(--radio);padding:1.5rem}
+  .ico{width:48px;height:48px;border-radius:50%;background:var(--blanco);display:grid;place-items:center;margin-bottom:1rem}
+  .ico svg{width:24px;height:24px;fill:none;stroke:var(--tinta);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .giro p{color:var(--texto);margin:0}
+  .giro-nota{margin:1.5rem 0 0;color:var(--texto)}
+  .giro-nota a{font-weight:600}
+
+  /* Lo que lleva toda página */
+  .incluye{display:grid;gap:12px}
+  .inc{background:var(--blanco);border-radius:var(--radio);padding:1.5rem}
+  .inc .ico{background:var(--salvia)}
+  .inc p{color:var(--texto);margin:0}
+
+  /* Ejemplos: tarjetas blancas */
+  .ejemplos{display:grid;gap:16px}
+  .ejemplo{background:var(--salvia);border-radius:var(--radio);padding:12px;display:flex;flex-direction:column}
+  .ejemplo img{border-radius:var(--radio-m);aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .ejemplo .texto{padding:1rem .5rem .5rem;display:flex;flex-direction:column;flex:1}
+  .ejemplo .giro-chip{align-self:flex-start;background:var(--blanco);color:var(--verde-oscuro);font-weight:600;font-size:.8125rem;padding:.2rem .75rem;border-radius:999px;margin-bottom:.6rem}
+  .ejemplo p{color:var(--texto)}
+  .ejemplo .btn{margin-top:auto;align-self:flex-start}
+  .aviso{margin:1.5rem 0 0;color:var(--texto);font-size:.9375rem;max-width:70ch}
+
+  /* Paquetes: Básico en blanco, Profesional en la tarjeta oscura con lima */
+  .paquetes{display:grid;gap:16px}
+  .paq{border-radius:var(--radio);padding:1.75rem;display:flex;flex-direction:column;background:var(--blanco)}
+  .paq .para{color:var(--texto)}
+  .precio{font-size:3.5rem;font-weight:900;line-height:.9;margin:.5rem 0 .25rem}
+  .precio small{display:block;font-size:.875rem;font-weight:400;color:var(--texto);margin-top:.5rem;line-height:1.4}
+  .lista{list-style:none;margin:1.5rem 0;padding:0;display:grid;gap:.65rem}
+  .lista li{position:relative;padding-left:1.75rem}
+  .lista li::before{content:"";position:absolute;left:.25rem;top:.3rem;width:.45rem;height:.85rem;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .paq-datos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
+  .paq-datos div{background:var(--salvia);border-radius:var(--radio-m);padding:.75rem 1rem}
+  .paq-datos span{display:block;font-size:.8125rem;color:var(--texto)}
+  .paq .btn{margin-top:auto}
+  .paq--pro{background:var(--tinta);color:var(--salvia)}
+  .paq--pro h3,.paq--pro .precio{color:var(--lima)}
+  .paq--pro .para,.paq--pro .precio small,.paq--pro .paq-datos span{color:var(--gris-pie)}
+  .paq--pro .paq-datos div{background:#20221E}
+  .paq--pro :focus-visible{outline-color:var(--lima)}
+  .extras{display:grid;gap:12px;margin-top:16px}
+  .extra{background:var(--verde-palido);border-radius:var(--radio);padding:1.25rem 1.5rem}
+  .extra p{margin:.25rem 0 0;color:var(--texto)}
+
+  /* Cómo trabajo: los pasos sí son una secuencia, por eso van numerados */
+  .pasos{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:paso}
+  .pasos li{counter-increment:paso;background:var(--salvia);border-radius:var(--radio);padding:1.25rem 1.5rem 1.25rem 4.75rem;position:relative}
+  .pasos li::before{content:counter(paso);position:absolute;left:1.25rem;top:1.1rem;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--lima);display:grid;place-items:center;font-weight:900}
+  .pasos strong{display:block;font-size:1.0625rem}
+  .pasos span{color:var(--texto)}
+  .garantia{margin-top:16px;background:var(--verde-palido);border-radius:var(--radio);padding:1.5rem}
+  .garantia strong{color:var(--verde-oscuro);font-size:1.0625rem}
+  .garantia p{margin:.35rem 0 0;color:var(--texto)}
+
+  /* Sobre mí */
+  .sobre{display:grid;gap:1.5rem;background:var(--blanco);border-radius:var(--radio);padding:1.75rem}
+  .avatar{width:96px;height:96px;border-radius:50%;background:var(--lima);display:grid;place-items:center;font-size:2rem;font-weight:900}
+  .sobre p{color:var(--texto);max-width:60ch}
+  .datos-yo{list-style:none;margin:0 0 1.5rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+  .datos-yo li{background:var(--salvia);padding:.35rem .9rem;border-radius:999px;font-weight:600;font-size:.875rem}
+  .compromisos{display:grid;gap:12px}
+  .comp{background:var(--salvia);border-radius:var(--radio-m);padding:1rem 1.25rem}
+  .comp p{margin:0;color:var(--texto)}
+  .comp strong{color:var(--tinta)}
+
+  /* Preguntas */
+  .faq{border-top:1px solid var(--tinta)}
+  .faq details{border-bottom:1px solid var(--tinta)}
+  .faq summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:60px;padding:.9rem 0;font-weight:600;font-size:1.0625rem;cursor:pointer;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;background:var(--salvia);display:grid;place-items:center;font-size:1.25rem}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{color:var(--texto);max-width:68ch;padding-bottom:1.25rem;margin:0}
+
+  /* Cierre: banda oscura con titular lima */
+  .cierre{background:var(--tinta);color:var(--salvia);padding:3.5rem 0}
+  .cierre h2{color:var(--lima);font-size:2.75rem}
+  .cierre p{font-size:1.25rem;max-width:44ch}
+  .cierre .tel{display:block;margin-top:1rem;color:var(--gris-pie)}
+  .cierre .tel a{color:var(--salvia);font-weight:600;display:inline-block;padding:.75rem 0}
+  .cierre :focus-visible{outline-color:var(--lima)}
+
+  .pie{background:var(--tinta);color:var(--gris-pie);border-top:1px solid #2A2C27;padding:1.5rem 0;font-size:.875rem}
+  .pie .envoltura{display:flex;flex-wrap:wrap;gap:0 24px;justify-content:space-between;align-items:center}
+  .pie a{color:var(--salvia);font-weight:600;display:inline-block;padding:.75rem .25rem}
+
+  @media (min-width:720px){
+    .envoltura{padding:0 32px}
+    h1{font-size:4.5rem}
+    h2{font-size:3rem}
+    .banda{padding:4.5rem 0}
+    .acciones .btn{flex:0 0 auto}
+    .giros{grid-template-columns:repeat(2,1fr)}
+    .incluye{grid-template-columns:repeat(2,1fr)}
+    .ejemplos{grid-template-columns:repeat(2,1fr)}
+    .paquetes{grid-template-columns:1fr 1fr}
+    .extras{grid-template-columns:repeat(3,1fr)}
+    .sobre{grid-template-columns:auto 1fr;gap:2rem;padding:2.5rem}
+    .compromisos{grid-template-columns:1fr 1fr}
+    .cierre h2{font-size:4rem}
+  }
+  @media (min-width:1024px){
+    .portada{padding:4rem 0 4.5rem}
+    .portada .envoltura{grid-template-columns:1.25fr 1fr;gap:4rem}
+    h1{font-size:5.5rem}
+    .giros{grid-template-columns:repeat(3,1fr)}
+    .incluye{grid-template-columns:repeat(4,1fr)}
+    .pasos{grid-template-columns:repeat(5,1fr)}
+    .pasos li{padding:4.5rem 1.25rem 1.5rem}
+    .pasos li::before{top:1.25rem}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.8.9c.3.1.5.2.5.3.1.2.1.8-.2 1.3z"/></symbol>
+  <symbol id="i-rest" viewBox="0 0 24 24"><path d="M7 2v20M4 2v6a3 3 0 0 0 6 0V2M17 22V2c-2.5 1-4 3.5-4 7v4h4"/></symbol>
+  <symbol id="i-cama" viewBox="0 0 24 24"><path d="M3 18V6M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></symbol>
+  <symbol id="i-salud" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-tijera" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20M14.5 9.5L20 4M8.1 15.9l3.4-3.4"/></symbol>
+  <symbol id="i-llave" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 14l-8 8-3-3 8-8M14.7 6.3L9 12 2 5l3-3 7 7"/></symbol>
+  <symbol id="i-bolsa" viewBox="0 0 24 24"><path d="M6 7h12l1 14H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
+  <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-5-8 8"/></symbol>
+  <symbol id="i-precio" viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></symbol>
+  <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></symbol>
+</svg>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="envoltura">
+    <a class="marca" href="#inicio"><img class="ini" src="images/vitrina-web-simbolo.svg" width="76" height="35" alt=""><span>Vitrina Web<small>Oliverio Landaverde · Páginas web para negocios locales</small></span></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#giros">Negocios</a>
+      <a href="#ejemplos">Ejemplos</a>
+      <a href="#paquetes">Precios</a>
+      <a href="#como-trabajo">Cómo trabajo</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn btn-lima" href="https://wa.me/524411105462?text=Hola%20Oliverio%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="portada" id="inicio">
+    <div class="envoltura">
+      <div>
+        <h1>Tu negocio con página web propia, lista en días</h1>
+        <p class="lead">Hago páginas web para restaurantes, hospedajes, consultorios, estéticas, talleres y tiendas. Quien te busca ve tus fotos, tus precios y cómo llegar, y te escribe directo a tu WhatsApp.</p>
+        <div class="acciones">
+          <a class="btn btn-lima" href="https://wa.me/524411105462?text=Hola%20Oliverio%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escríbeme por WhatsApp</a>
+          <a class="btn btn-blanco" href="#ejemplos">Ver ejemplos</a>
+        </div>
+        <ul class="confianza" aria-label="Lo que te aseguro">
+          <li>Precio fijo</li>
+          <li>Revisas antes de publicar</li>
+          <li>Te escriben por WhatsApp</li>
+        </ul>
+      </div>
+      <aside class="cotizador" aria-labelledby="t-cotizador">
+        <h2 id="t-cotizador">Cuánto cuesta y cuándo queda lista</h2>
+        <div class="opcion">
+          <strong>Básico, una página</strong><span class="monto">$1,500</span>
+          <span class="cuando">Lista en 3 a 5 días, 1 ronda de cambios</span>
+        </div>
+        <div class="opcion opcion--pro">
+          <strong>Profesional, 4 a 5 secciones</strong><span class="monto">$3,500</span>
+          <span class="cuando">Lista en 7 a 10 días, 2 rondas de cambios y dominio .com por 1 año</span>
+        </div>
+        <p class="pie-cot">Pago único en pesos: la mitad al empezar y la mitad al entregar. Mantenimiento opcional de $250 al mes.</p>
+        <a class="btn btn-salvia" href="#paquetes">Ver qué incluye cada uno</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="banda" id="giros" aria-labelledby="t-giros">
+    <div class="envoltura">
+      <h2 id="t-giros">Pensada para lo que vende tu negocio</h2>
+      <p class="intro">La base es la misma: rápida en el celular, con tus datos reales y un botón de WhatsApp. Lo que cambia es lo que tu cliente necesita ver.</p>
+      <div class="giros">
+        <article class="giro"><div class="ico"><svg aria-hidden="true"><use href="#i-rest"/></svg></div><h3>Restaurantes y cocinas</h3><p>Tu menú con precios, horario, ubicación y pedidos por WhatsApp.</p></article>
+        <article class="giro"><div class="ico"><svg aria-hidden="true"><use href="#i-cama"/></svg></div><h3>Hoteles y cabañas</h3><p>Habitaciones con precio por noche, galería de fotos y reservas por WhatsApp.</p></article>
+        <article class="giro"><div class="ico"><svg aria-hidden="true"><use href="#i-salud"/></svg></div><h3>Consultorios y salud</h3><p>Tus servicios, horario de atención, cómo llegar y citas por WhatsApp.</p></article>
+        <article class="giro"><div class="ico"><svg aria-hidden="true"><use href="#i-tijera"/></svg></div><h3>Estéticas y barberías</h3><p>Servicios y precios, fotos de tus trabajos y citas por WhatsApp.</p></article>
+        <article class="giro"><div class="ico"><svg aria-hidden="true"><use href="#i-llave"/></svg></div><h3>Talleres y oficios</h3><p>Qué reparas o haces, la zona que atiendes y llamada en un toque.</p></article>
+        <article class="giro"><div class="ico"><svg aria-hidden="true"><use href="#i-bolsa"/></svg></div><h3>Tiendas y comercios</h3><p>Tus productos destacados, horario, cómo llegar y pedidos por WhatsApp.</p></article>
+      </div>
+      <p class="giro-nota">¿Tu negocio es de otro giro? También se puede. <a href="https://wa.me/524411105462?text=Hola%20Oliverio%2C%20tengo%20un%20negocio%20de%20otro%20giro%20y%20me%20interesa%20una%20p%C3%A1gina">Cuéntame de qué es</a>.</p>
+    </div>
+  </section>
+
+  <section class="banda banda--salvia" aria-labelledby="t-incluye">
+    <div class="envoltura">
+      <h2 id="t-incluye">Lo que tu cliente necesita ver antes de escribirte</h2>
+      <p class="intro">Sin textos de relleno: solo la información que hace que te contacten.</p>
+      <div class="incluye">
+        <div class="inc"><div class="ico"><svg aria-hidden="true"><use href="#i-foto"/></svg></div><h3>Fotos reales</h3><p>Tu lugar, tus productos o tus trabajos, tal como son.</p></div>
+        <div class="inc"><div class="ico"><svg aria-hidden="true"><use href="#i-precio"/></svg></div><h3>Precios claros</h3><p>Lo que cuesta, si tú quieres mostrarlo, sin que te pregunten todo.</p></div>
+        <div class="inc"><div class="ico"><svg aria-hidden="true"><use href="#i-mapa"/></svg></div><h3>Cómo llegar</h3><p>Mapa de Google Maps, dirección y horario.</p></div>
+        <div class="inc"><div class="ico"><svg aria-hidden="true"><use href="#i-chat"/></svg></div><h3>WhatsApp directo</h3><p>Un botón con el mensaje ya escrito para que te escriban.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda" id="ejemplos" aria-labelledby="t-ejemplos">
+    <div class="envoltura">
+      <h2 id="t-ejemplos">Así se ve el trabajo terminado</h2>
+      <p class="intro">Cuatro ejemplos funcionando. Ábrelos desde tu celular: así los verían tus clientes.</p>
+      <div class="ejemplos">
+        <article class="ejemplo">
+          <img src="images/ej-cabanas-profesional.webp" width="1280" height="800" loading="lazy" alt="Ejemplo Profesional de unas cabañas: fotos del bosque en mosaico, título y botón para consultar fechas por WhatsApp">
+          <div class="texto">
+            <span class="giro-chip">Hospedaje</span>
+            <h3>Cabañas, paquete Profesional</h3>
+            <p>Inicio, cabañas con precio por noche, galería, preguntas frecuentes y cómo llegar, con botón de reserva en cada cabaña.</p>
+            <a class="btn btn-blanco" href="https://pinar-muestra-profesional.netlify.app/" target="_blank" rel="noopener">Abrir ejemplo<span class="solo-lector"> de cabañas Profesional (se abre en otra pestaña)</span></a>
+          </div>
+        </article>
+        <article class="ejemplo">
+          <img src="images/ej-cabanas-basico.webp" width="1280" height="800" loading="lazy" alt="Ejemplo Básico de unas cabañas: una sola página con fotos, precios y botón de WhatsApp">
+          <div class="texto">
+            <span class="giro-chip">Hospedaje</span>
+            <h3>Cabañas, paquete Básico</h3>
+            <p>Todo en una página: fotos, precios, mapa, horario y botón de WhatsApp. Ideal para empezar.</p>
+            <a class="btn btn-blanco" href="https://muestrabasico.netlify.app/" target="_blank" rel="noopener">Abrir ejemplo<span class="solo-lector"> de cabañas Básico (se abre en otra pestaña)</span></a>
+          </div>
+        </article>
+        <article class="ejemplo">
+          <img src="images/ej-restaurante-profesional.webp" width="1280" height="800" loading="lazy" alt="Ejemplo Profesional de una cafetería: título grande, botones para pedir por WhatsApp y ver el menú, y foto de chilaquiles">
+          <div class="texto">
+            <span class="giro-chip">Restaurante</span>
+            <h3>Cafetería, paquete Profesional</h3>
+            <p>Menú completo con precios, platillos destacados con botón para pedir cada uno, fotos, preguntas y cómo llegar.</p>
+            <a class="btn btn-blanco" href="https://muestra-restaurante-moderno.netlify.app/" target="_blank" rel="noopener">Abrir ejemplo<span class="solo-lector"> de cafetería Profesional (se abre en otra pestaña)</span></a>
+          </div>
+        </article>
+        <article class="ejemplo">
+          <img src="images/ej-restaurante-basico.webp" width="1280" height="800" loading="lazy" alt="Ejemplo Básico de una fonda: foto de tortillas hechas a mano, título y botón para pedir por WhatsApp">
+          <div class="texto">
+            <span class="giro-chip">Restaurante</span>
+            <h3>Fonda, paquete Básico</h3>
+            <p>Los platillos que más piden con foto y precio, el resto del menú, horario y pedidos por WhatsApp.</p>
+            <a class="btn btn-blanco" href="https://muestra-restaurante-fonda.netlify.app/" target="_blank" rel="noopener">Abrir ejemplo<span class="solo-lector"> de fonda Básico (se abre en otra pestaña)</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="aviso">Los ejemplos son de negocios ficticios, hechos para mostrar el diseño, con fotos de ejemplo. Tu página lleva tus fotos y tus datos reales, y para otros giros armo las secciones que tu negocio necesite: menú, servicios o productos.</p>
+    </div>
+  </section>
+
+  <section class="banda banda--salvia" id="paquetes" aria-labelledby="t-paquetes">
+    <div class="envoltura">
+      <h2 id="t-paquetes">Dos paquetes, precio fijo</h2>
+      <p class="intro">Precios en pesos mexicanos, finales y de pago único.</p>
+      <div class="paquetes">
+        <article class="paq">
+          <h3>Básico</h3>
+          <p class="para">Para tener tu negocio en internet de forma rápida y sencilla.</p>
+          <div class="precio">$1,500<small>pago único</small></div>
+          <ul class="lista">
+            <li>Una sola página que se ve bien en celular, tableta y computadora</li>
+            <li>Botón de WhatsApp con mensaje ya escrito y teléfono que se toca para llamar</li>
+            <li>Mapa de Google Maps, horario y dirección</li>
+            <li>Hasta 4 fotos reales de tu negocio</li>
+            <li>Menú, habitaciones o servicios con precios, si tú los autorizas</li>
+            <li>Preparada para que Google la encuentre</li>
+            <li>Publicada en una dirección gratuita, por ejemplo tunegocio.netlify.app</li>
+          </ul>
+          <div class="paq-datos">
+            <div><span>Entrega</span><strong>3 a 5 días</strong></div>
+            <div><span>Cambios</span><strong>1 ronda</strong></div>
+          </div>
+          <a class="btn btn-blanco" href="https://wa.me/524411105462?text=Hola%20Oliverio%2C%20me%20interesa%20el%20paquete%20B%C3%A1sico">Me interesa el Básico</a>
+        </article>
+        <article class="paq paq--pro">
+          <h3>Profesional</h3>
+          <p class="para">Para destacar frente a los demás negocios de tu zona.</p>
+          <div class="precio">$3,500<small>pago único</small></div>
+          <ul class="lista">
+            <li>Todo lo del Básico</li>
+            <li>De 4 a 5 secciones o páginas</li>
+            <li>Galería con 8 o más fotos reales</li>
+            <li>Botón de reserva o pedido por WhatsApp para cada habitación, platillo o servicio</li>
+            <li>Preguntas frecuentes con tus propias respuestas</li>
+            <li>Tu perfil de Google Maps ordenado, y mayor visibilidad en búsquedas de tu zona</li>
+            <li>Dominio .com a tu nombre por 1 año (tunegocio.com)</li>
+          </ul>
+          <div class="paq-datos">
+            <div><span>Entrega</span><strong>7 a 10 días</strong></div>
+            <div><span>Cambios</span><strong>2 rondas</strong></div>
+          </div>
+          <a class="btn btn-lima" href="https://wa.me/524411105462?text=Hola%20Oliverio%2C%20me%20interesa%20el%20paquete%20Profesional">Me interesa el Profesional</a>
+        </article>
+      </div>
+      <div class="extras">
+        <div class="extra"><strong>Mantenimiento opcional: $250 al mes</strong><p>Cambios de horario, precios o fotos cuando los necesites.</p></div>
+        <div class="extra"><strong>Dominio desde el 2.º año: al costo</strong><p>Solo Profesional. Aproximadamente de $300 a $450 al año, sin ganancia para mí.</p></div>
+        <div class="extra"><strong>Pago por transferencia o depósito</strong><p>La mitad al empezar y la mitad al entregar. Por ahora no emito factura.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda" id="como-trabajo" aria-labelledby="t-proceso">
+    <div class="envoltura">
+      <h2 id="t-proceso">De un mensaje a tu página publicada</h2>
+      <p class="intro">Todo se arregla por WhatsApp, sin reuniones largas ni formularios.</p>
+      <ol class="pasos">
+        <li><strong>Platicamos</strong><span>Me cuentas qué ofrece tu negocio y eliges paquete.</span></li>
+        <li><strong>Me mandas tus datos</strong><span>Fotos reales, precios, horario y dirección, por WhatsApp.</span></li>
+        <li><strong>Revisas tu página</strong><span>Te la enseño lista para revisar, desde tu celular.</span></li>
+        <li><strong>Ajustamos</strong><span>Hacemos los cambios incluidos en tu paquete.</span></li>
+        <li><strong>Se publica</strong><span>La publico y queda lista para compartir.</span></li>
+      </ol>
+      <div class="garantia">
+        <strong>Ves tu página completa antes de que se publique</strong>
+        <p>La revisas en tu celular y hacemos los cambios incluidos en tu paquete. Nada se publica sin tu visto bueno.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda banda--salvia" id="sobre-mi" aria-labelledby="t-sobre">
+    <div class="envoltura">
+      <div class="sobre">
+        <div class="avatar" aria-hidden="true">OL</div>
+        <div>
+          <h2 id="t-sobre">Hola, soy Oliverio</h2>
+          <p>Estudio ingeniería en tecnologías y programo. Hago páginas web para negocios locales de cualquier giro; empecé con los hospedajes de la Sierra Gorda de Querétaro.</p>
+          <ul class="datos-yo" aria-label="Datos rápidos">
+            <li>Ingeniería en tecnologías</li>
+            <li>Programo en Python</li>
+            <li>Atención por WhatsApp</li>
+          </ul>
+          <div class="compromisos">
+            <div class="comp"><p><strong>Nada inventado.</strong> Tu página solo muestra lo que tú me das.</p></div>
+            <div class="comp"><p><strong>Solo fotos reales</strong> de tu negocio; te explico cómo tomarlas con tu celular.</p></div>
+            <div class="comp"><p><strong>El dominio es tuyo:</strong> en el Profesional queda a tu nombre.</p></div>
+            <div class="comp"><p><strong>Revisas antes de publicar</strong>, desde tu celular, con los cambios incluidos en tu paquete.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="banda" id="preguntas" aria-labelledby="t-faq">
+    <div class="envoltura">
+      <h2 id="t-faq">Lo que más me preguntan</h2>
+      <div class="faq">
+        <details>
+          <summary>¿Haces páginas para cualquier tipo de negocio?</summary>
+          <p>Sí: restaurantes, hospedajes, consultorios, estéticas, talleres, tiendas y otros giros. La estructura se adapta a lo que vendes: menú, habitaciones, servicios o productos.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto tarda?</summary>
+          <p>El Básico, de 3 a 5 días; el Profesional, de 7 a 10 días. El tiempo cuenta desde que tengo tus datos y tus fotos.</p>
+        </details>
+        <details>
+          <summary>¿Cómo se paga?</summary>
+          <p>Por transferencia o depósito: la mitad al empezar y la mitad cuando la página está lista. Los precios son finales.</p>
+        </details>
+        <details>
+          <summary>¿Cuánto cuesta el dominio después del primer año?</summary>
+          <p>El primer año va incluido en el Profesional. Desde el segundo se renueva al costo, sin ganancia para mí: aproximadamente de $300 a $450 al año, según el proveedor. Queda a tu nombre.</p>
+        </details>
+        <details>
+          <summary>¿Tengo que pagar algo cada mes?</summary>
+          <p>No es obligatorio. Si quieres que yo haga los cambios de horario, precios o fotos cuando los necesites, el mantenimiento cuesta $250 al mes.</p>
+        </details>
+        <details>
+          <summary>Ya tengo Facebook, ¿me sirve una página?</summary>
+          <p>Se complementan. Facebook sirve para publicar; la página es tuya, no depende de una red social y muestra en un solo lugar tus fotos, tus precios y cómo llegar, con un botón para escribirte por WhatsApp.</p>
+        </details>
+        <details>
+          <summary>¿Das factura?</summary>
+          <p>Por ahora no emito factura. Los precios son finales y el pago es por transferencia o depósito.</p>
+        </details>
+        <details>
+          <summary>¿Qué necesitas de mí?</summary>
+          <p>El nombre del negocio, teléfono y WhatsApp, dirección y horario, lo que ofreces con sus precios si quieres mostrarlos, fotos reales y tu permiso por mensaje para publicar tu nombre y tus fotos.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cierre" aria-labelledby="t-cierre">
+    <div class="envoltura">
+      <h2 id="t-cierre">¿Platicamos de tu negocio?</h2>
+      <p>Escríbeme por WhatsApp, cuéntame qué vendes y te digo qué paquete te conviene.</p>
+      <a class="btn btn-lima" href="https://wa.me/524411105462?text=Hola%20Oliverio%2C%20vi%20tu%20p%C3%A1gina%20y%20me%20interesa%20una%20p%C3%A1gina%20web%20para%20mi%20negocio"><svg aria-hidden="true"><use href="#i-wa"/></svg>Escríbeme por WhatsApp</a>
+      <span class="tel">o llámame al <a href="tel:+524411105462">441 110 5462</a></span>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <span>Oliverio Landaverde Hernandez, páginas web para negocios locales</span>
+    <span>WhatsApp <a href="https://wa.me/524411105462">441 110 5462</a></span>
+  </div>
+</footer>
+</body>
+</html>
